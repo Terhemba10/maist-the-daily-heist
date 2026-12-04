@@ -635,10 +635,8 @@ async function finish(): Promise<void> {
     layers.append(row);
   });
   box.append(layers);
-  const streak = app.init?.streak.count ?? 0;
-  if (res?.scored && streak > 0) box.append(h('p', 'streak-line', t('streakNights', { n: streak })));
+  box.append(tomorrowCard());
   const acts = h('div', 'actions');
-  acts.append(joinButton());
   const row = h('div', 'links');
   if (res?.scored) {
     const share = h('button', 'link', t('share'));
@@ -660,6 +658,25 @@ async function finish(): Promise<void> {
   row.append(lb, back);
   acts.append(row);
   box.append(acts);
+}
+
+/**
+ * "Come back tomorrow": a live countdown to the next nightly heist, the player's streak (kept only by
+ * playing tomorrow), and the Join button as the one big call to action.
+ */
+function tomorrowCard(): HTMLElement {
+  const card = h('div', 'tomorrow');
+  // the 1 s timer that drives the title countdown updates every .countdown on screen
+  card.append(h('p', 'countdown', t('next', { t: fmtCountdown() })));
+  const st = app.init?.streak;
+  const today = app.init?.today ?? app.night;
+  // played tonight: keep it tomorrow. Last played yesterday (e.g. only practised now): tonight still counts.
+  let line = t('streakStart');
+  if (st && st.count > 0 && st.lastNight >= today) line = t('streakKeep', { n: st.count });
+  else if (st && st.count > 0 && st.lastNight === today - 1) line = t('streakTonight', { n: st.count });
+  card.append(h('p', 'streak-line', line));
+  card.append(joinButton());
+  return card;
 }
 
 /**

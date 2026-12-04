@@ -2784,3 +2784,64 @@ html {
 .results .res-row b {
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------------ results: come back tomorrow */
+.tomorrow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, 0.8vh, 8px);
+  padding: clamp(6px, 1.2vh, 14px) 10px;
+  border: 2px solid #0b7fa3;
+  border-radius: 14px;
+  background: rgba(11, 127, 163, 0.1);
+}
+.results .tomorrow .countdown {
+  margin: 0;
+  font-weight: 800;
+  font-size: calc(17px * var(--fs, 1));
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.tomorrow .streak-line {
+  line-height: 1.25;
+  text-align: center;
+}
+/* the one loud button on the screen */
+.results .tomorrow .btn.primary.big {
+  width: 100%;
+  min-height: 58px;
+  clip-path: none;
+  border: 0;
+  border-radius: 12px;
+  background: #0b6f8f;
+  color: #fff;
+  font-size: calc(18px * var(--fs, 1));
+  font-weight: 800;
+  box-shadow: 0 4px 0 #07485e;
+}
+:root[data-theme='dark'] .results .tomorrow .btn.primary.big {
+  background: #00d7ee;
+  color: #04121a;
+  box-shadow: 0 4px 0 #017989;
+}
+:root.smooth .results .tomorrow .btn.primary.big {
+  box-shadow: none;
+}
+/* phones: the countdown, streak and Join matter more than the decorative celebration */
+@media (max-height: 700px) {
+  .results .celebrate {
+    display: none;
+  }
+  .results .res-row {
+    padding: 3px 12px;
+  }
+  .results .res-row small {
+    line-height: 1.2;
+  }
+  .results .score {
+    font-size: clamp(30px, 6vh, 44px);
+  }
+}
